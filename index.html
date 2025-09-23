@@ -8,19 +8,51 @@
 </head>
 <body>
   <div class="container">
-    <h1>Task Manager</h1>
+    <h1>📌 Task Manager</h1>
+
+    <!-- Dark Mode Toggle -->
+    <button id="themeToggle">🌙 Dark Mode</button>
+
     <div class="input-section">
       <input type="text" id="taskInput" placeholder="Enter a new task">
-      <button onclick="addTask()">Add Task</button>
+      <input type="date" id="dueDate">
+      <select id="priority">
+        <option value="Low">Low</option>
+        <option value="Medium" selected>Medium</option>
+        <option value="High">High</option>
+      </select>
+      <button onclick="addTask()">Add</button>
     </div>
+
+    <!-- Search & Sort -->
+    <div class="options">
+      <input type="text" id="searchInput" placeholder="Search task..." onkeyup="searchTasks()">
+      <select id="sortBy" onchange="sortTasks()">
+        <option value="none">Sort By</option>
+        <option value="priority">Priority</option>
+        <option value="date">Due Date</option>
+      </select>
+    </div>
+
     <ul id="taskList"></ul>
+
     <div class="progress">
-      <p>Progress: <span id="progressText">0%</span></p>
+      <p><b>Progress:</b> <span id="progressText">0%</span> 
+        (<span id="completedCount">0</span>/<span id="totalCount">0</span> tasks completed)
+      </p>
       <div class="progress-bar">
         <div id="progressFill"></div>
       </div>
     </div>
+
+    <!-- Congrats Popup -->
+    <div id="congratsPopup" class="popup">
+      <h2>🎉 Congratulations!</h2>
+      <p>You completed all your tasks! Keep it up 💪</p>
+      <button onclick="closePopup()">OK</button>
+    </div>
   </div>
+
   <script src="script.js"></script>
 </body>
 </html>
